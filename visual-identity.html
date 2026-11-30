@@ -1,0 +1,536 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Visual Identity — Fast Pick | Sai Dinesh</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Anton&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --crimson: #c81020;
+      --crimson-dark: #a50c19;
+      --neon-yellow: #e5ff00;
+      --taxi-yellow: #ffd000;
+      --ink: #111111;
+      --white: #ffffff;
+      --gray-card: #d9d9d9;
+      --border: #111111;
+      --container: 1180px;
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    body {
+      font-family: 'Plus Jakarta Sans', sans-serif;
+      background-color: var(--crimson);
+      color: var(--ink);
+      line-height: 1.55;
+      /* Subtle radial burst inspired by the reference poster */
+      background-image:
+        repeating-conic-gradient(
+          from 0deg at 75% 15%,
+          rgba(255, 255, 255, 0.04) 0deg 12deg,
+          transparent 12deg 24deg
+        );
+      min-height: 100vh;
+    }
+
+    .container {
+      max-width: var(--container);
+      margin: 0 auto;
+      padding: 0 24px;
+    }
+
+    /* Sticky Top Nav (Matches Main Portfolio) */
+    header {
+      position: sticky;
+      top: 0;
+      z-index: 100;
+      background: rgba(17, 17, 17, 0.94);
+      backdrop-filter: blur(8px);
+      border-bottom: 2px solid var(--neon-yellow);
+    }
+
+    .nav-inner {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      height: 64px;
+    }
+
+    .brand {
+      font-family: 'Anton', sans-serif;
+      font-size: 1.35rem;
+      letter-spacing: 0.04em;
+      text-decoration: none;
+      color: var(--white);
+    }
+
+    .brand span {
+      color: var(--neon-yellow);
+    }
+
+    .back-link {
+      color: var(--white);
+      text-decoration: none;
+      font-weight: 700;
+      font-size: 0.85rem;
+      text-transform: uppercase;
+      letter-spacing: 0.05em;
+      padding: 8px 14px;
+      border: 1.5px solid var(--neon-yellow);
+      border-radius: 6px;
+      transition: all 0.2s ease;
+    }
+
+    .back-link:hover {
+      background: var(--neon-yellow);
+      color: var(--ink);
+    }
+
+    /* Main Visual Identity Showcase */
+    .showcase {
+      padding: 48px 0 72px;
+    }
+
+    /* Two-Tone Hero Title ("visual" white + "identity" black) */
+    .page-title {
+      text-align: center;
+      font-size: clamp(3rem, 7vw, 5.4rem);
+      font-weight: 800;
+      letter-spacing: -0.03em;
+      line-height: 1;
+      margin-bottom: 40px;
+    }
+
+    .page-title .white {
+      color: var(--white);
+    }
+
+    .page-title .black {
+      color: var(--ink);
+    }
+
+    /* Aligned 12-Column Editorial Collage Grid */
+    .identity-grid {
+      display: grid;
+      grid-template-columns: repeat(12, 1fr);
+      gap: 24px;
+      align-items: stretch;
+    }
+
+    /* Left Column: Brand Story + Logo Lockups + Vehicle Showcase */
+    .left-col {
+      grid-column: span 8;
+      display: flex;
+      flex-direction: column;
+      gap: 24px;
+    }
+
+    /* Right Column: Apparel Mockups + Brand Swatches */
+    .right-col {
+      grid-column: span 4;
+      display: flex;
+      flex-direction: column;
+      gap: 24px;
+    }
+
+    /* Brand Description Block */
+    .brand-story {
+      padding-right: 12px;
+    }
+
+    .brand-name {
+      font-size: clamp(2.2rem, 4vw, 3rem);
+      font-weight: 800;
+      letter-spacing: -0.02em;
+      line-height: 1.1;
+      margin-bottom: 14px;
+    }
+
+    .brand-name .white {
+      color: var(--white);
+    }
+
+    .brand-name .black {
+      color: var(--ink);
+    }
+
+    .brand-copy {
+      color: var(--ink);
+      font-weight: 700;
+      font-size: 1.02rem;
+      line-height: 1.6;
+      max-width: 62ch;
+    }
+
+    /* Row 2 inside Left Column: Neon Logo Box + White Car Mockup */
+    .mid-row {
+      display: grid;
+      grid-template-columns: 0.85fr 1.15fr;
+      gap: 24px;
+      align-items: stretch;
+    }
+
+    /* Row 3 inside Left Column: Cap Portrait + Yellow Taxi Banner */
+    .bottom-row {
+      display: grid;
+      grid-template-columns: 0.75fr 1.25fr;
+      gap: 24px;
+      align-items: stretch;
+    }
+
+    /* Clean Image Frame System */
+    .asset-card {
+      background: var(--white);
+      border: 2px solid var(--border);
+      border-radius: 10px;
+      overflow: hidden;
+      position: relative;
+      display: flex;
+      flex-direction: column;
+      box-shadow: 6px 6px 0 rgba(17, 17, 17, 0.9);
+    }
+
+    .asset-card.neon-bg {
+      background: var(--neon-yellow);
+    }
+
+    .asset-card.neutral-bg {
+      background: var(--gray-card);
+    }
+
+    .img-box {
+      width: 100%;
+      height: 100%;
+      position: relative;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      overflow: hidden;
+    }
+
+    .img-box img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      object-position: center;
+      display: block;
+    }
+
+    .img-box.contain img {
+      object-fit: contain;
+      padding: 20px;
+    }
+
+    /* Aspect Ratios for Consistent Alignment */
+    .ratio-logo    { aspect-ratio: 16 / 10; }
+    .ratio-car     { aspect-ratio: 16 / 10; }
+    .ratio-shirt   { aspect-ratio: 4 / 4.4; }
+    .ratio-cap     { aspect-ratio: 4 / 4.6; }
+    .ratio-taxi    { aspect-ratio: 16 / 10; }
+
+    .caption-bar {
+      background: var(--ink);
+      color: var(--white);
+      font-size: 0.75rem;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.06em;
+      padding: 8px 14px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-top: auto;
+    }
+
+    .caption-bar span.accent {
+      color: var(--neon-yellow);
+    }
+
+    /* Built-in Vector Preview of the Fast Pick Logo (Matches Reference) */
+    .fastpick-logo-preview {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      padding: 24px;
+    }
+
+    .pin-icon {
+      width: 44px;
+      height: 44px;
+      flex-shrink: 0;
+    }
+
+    .logo-wordmark {
+      font-size: 1.7rem;
+      font-weight: 800;
+      letter-spacing: -0.02em;
+      color: var(--ink);
+    }
+
+    /* Color Palette Swatches (Bottom Right of Reference Image) */
+    .palette-card {
+      background: var(--ink);
+      border: 2px solid var(--border);
+      border-radius: 10px;
+      padding: 16px;
+      box-shadow: 6px 6px 0 rgba(17, 17, 17, 0.9);
+    }
+
+    .palette-title {
+      color: var(--white);
+      font-size: 0.78rem;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.08em;
+      margin-bottom: 12px;
+    }
+
+    .swatches {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 10px;
+    }
+
+    .swatch {
+      border-radius: 6px;
+      overflow: hidden;
+      border: 1.5px solid #333;
+      background: #1c1c1c;
+    }
+
+    .swatch-color {
+      height: 54px;
+      width: 100%;
+    }
+
+    .swatch-code {
+      padding: 6px;
+      font-size: 0.72rem;
+      font-weight: 700;
+      color: var(--white);
+      text-align: center;
+      font-family: monospace;
+    }
+
+    .placeholder-text {
+      font-size: 0.82rem;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.05em;
+      color: #444;
+      text-align: center;
+      padding: 16px;
+    }
+
+    /* Footer */
+    footer {
+      background: var(--ink);
+      color: var(--white);
+      padding: 28px 0;
+      border-top: 2px solid var(--neon-yellow);
+    }
+
+    .footer-flex {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 16px;
+    }
+
+    /* Responsive Rules */
+    @media (max-width: 960px) {
+      .left-col,
+      .right-col {
+        grid-column: span 12;
+      }
+      .right-col {
+        display: grid;
+        grid-template-columns: repeat(2, 1fr);
+      }
+      .palette-card {
+        grid-column: span 2;
+      }
+    }
+
+    @media (max-width: 640px) {
+      .mid-row,
+      .bottom-row,
+      .right-col {
+        grid-template-columns: 1fr;
+      }
+      .palette-card {
+        grid-column: span 1;
+      }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- Header -->
+  <header>
+    <div class="container nav-inner">
+      <a href="index.html" class="brand">SAI <span>DINESH</span></a>
+      <a href="index.html" class="back-link">&larr; Back to Portfolio</a>
+    </div>
+  </header>
+
+  <!-- Visual Identity Case Study -->
+  <main class="showcase">
+    <div class="container">
+      
+      <!-- Two-Tone Headline matching reference -->
+      <h1 class="page-title">
+        <span class="white">visual</span> <span class="black">identity</span>
+      </h1>
+
+      <div class="identity-grid">
+        
+        <!-- LEFT 8 COLUMNS -->
+        <div class="left-col">
+          
+          <!-- Project Overview -->
+          <div class="brand-story">
+            <h2 class="brand-name">
+              <span class="white">fast</span> <span class="black">pick</span>
+            </h2>
+            <p class="brand-copy">
+              “Fast Pick is a modern, all-in-one ride-booking platform designed to simplify urban transportation. Unlike traditional services, it combines autos, scooters, and cars in a single seamless app, making travel faster, more affordable, and eco-friendly. Fast Pick prioritizes real user needs like traffic, cost, safety, and convenience, offering features such as in-app SOS alerts and ride tracking for a secure and stress-free journey.”
+            </p>
+          </div>
+
+          <!-- Row 2: Neon Logo Lockup + White Sedan Branding -->
+          <div class="mid-row">
+            <article class="asset-card neon-bg">
+              <div class="img-box ratio-logo">
+                <!-- Replace with your exported logo PNG if preferred:
+                <img src="assets/fastpick-neon-logo.png" alt="Fast Pick Neon Logo"> -->
+                <div class="fastpick-logo-preview">
+                  <svg class="pin-icon" viewBox="0 0 64 64" fill="none" xmlns="http://www.w3.org/2000/svg">
+                    <path d="M32 6C20.954 6 12 14.954 12 26C12 39.5 32 56 32 56C32 56 52 39.5 52 26C52 14.954 43.046 6 32 6Z" stroke="#111111" stroke-width="6"/>
+                    <circle cx="32" cy="25" r="7" fill="#111111"/>
+                    <ellipse cx="32" cy="57" rx="14" ry="3" stroke="#111111" stroke-width="3"/>
+                  </svg>
+                  <span class="logo-wordmark">fast pick</span>
+                </div>
+              </div>
+              <div class="caption-bar">
+                <span>Primary Brand Mark</span>
+                <span class="accent">01</span>
+              </div>
+            </article>
+
+            <article class="asset-card">
+              <div class="img-box ratio-car contain">
+                <!-- Replace with your white car mockup image -->
+                <!-- <img src="assets/fastpick-sedan.png" alt="Fast Pick Sedan Vehicle Branding"> -->
+                <span class="placeholder-text">White Sedan Fleet Mockup<br>(assets/fastpick-sedan.png)</span>
+              </div>
+              <div class="caption-bar">
+                <span>Cab Fleet Livery</span>
+                <span class="accent">02</span>
+              </div>
+            </article>
+          </div>
+
+          <!-- Row 3: Cap Lifestyle Photo + Yellow Taxi Wrap -->
+          <div class="bottom-row">
+            <article class="asset-card">
+              <div class="img-box ratio-cap">
+                <!-- Replace with your cap mockup image -->
+                <!-- <img src="assets/fastpick-cap.jpg" alt="Fast Pick Driver Cap Mockup"> -->
+                <span class="placeholder-text">Driver Cap Mockup<br>(assets/fastpick-cap.jpg)</span>
+              </div>
+              <div class="caption-bar">
+                <span>Headwear Merchandise</span>
+                <span class="accent">03</span>
+              </div>
+            </article>
+
+            <article class="asset-card">
+              <div class="img-box ratio-taxi">
+                <!-- Replace with your yellow taxi city mockup image -->
+                <!-- <img src="assets/fastpick-taxi.jpg" alt="Fast Pick Yellow Taxi Branding"> -->
+                <span class="placeholder-text">Yellow Taxi City Mockup<br>(assets/fastpick-taxi.jpg)</span>
+              </div>
+              <div class="caption-bar">
+                <span>Commercial Taxi Wrap</span>
+                <span class="accent">04</span>
+              </div>
+            </article>
+          </div>
+
+        </div>
+
+        <!-- RIGHT 4 COLUMNS -->
+        <div class="right-col">
+          
+          <!-- White T-Shirt Mockup -->
+          <article class="asset-card neutral-bg">
+            <div class="img-box ratio-shirt contain">
+              <!-- Replace with your white t-shirt mockup -->
+              <!-- <img src="assets/fastpick-tshirt-white.png" alt="Fast Pick White T-Shirt"> -->
+              <span class="placeholder-text">White Tee — "fast pick"<br>(assets/fastpick-tshirt-white.png)</span>
+            </div>
+            <div class="caption-bar">
+              <span>Uniform — White Edition</span>
+              <span class="accent">05</span>
+            </div>
+          </article>
+
+          <!-- Yellow T-Shirt ("just pick") Mockup -->
+          <article class="asset-card">
+            <div class="img-box ratio-shirt contain">
+              <!-- Replace with your yellow t-shirt mockup -->
+              <!-- <img src="assets/fastpick-tshirt-yellow.png" alt="Just Pick Yellow T-Shirt"> -->
+              <span class="placeholder-text">Yellow Tee — "just pick"<br>(assets/fastpick-tshirt-yellow.png)</span>
+            </div>
+            <div class="caption-bar">
+              <span>Campaign Tee — "just pick"</span>
+              <span class="accent">06</span>
+            </div>
+          </article>
+
+          <!-- Brand Color Swatches (Matches bottom-right squares in reference) -->
+          <div class="palette-card">
+            <div class="palette-title">Brand Color System</div>
+            <div class="swatches">
+              <div class="swatch">
+                <div class="swatch-color" style="background: #e5ff00;"></div>
+                <div class="swatch-code">#E5FF00</div>
+              </div>
+              <div class="swatch">
+                <div class="swatch-color" style="background: #ffffff;"></div>
+                <div class="swatch-code">#FFFFFF</div>
+              </div>
+              <div class="swatch">
+                <div class="swatch-color" style="background: #c81020;"></div>
+                <div class="swatch-code">#C81020</div>
+              </div>
+            </div>
+          </div>
+
+        </div>
+
+      </div>
+    </div>
+  </main>
+
+  <!-- Footer -->
+  <footer>
+    <div class="container footer-flex">
+      <span><strong>SAI DINESH</strong> — Visual Identity Case Study</span>
+      <a href="portfolio.html" class="back-link">Return to Main Portfolio</a>
+    </div>
+  </footer>
+
+</body>
+</html>

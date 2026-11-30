@@ -1,0 +1,537 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Social Media & Poster Designs — Sai Dinesh</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Anton&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --crimson: #c81020;
+      --crimson-deep: #a50c19;
+      --neon-yellow: #e5ff00;
+      --ink: #111111;
+      --white: #ffffff;
+      --mockup-bg: #e8e6e3;
+      --border: #111111;
+      --container: 1200px;
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    body {
+      font-family: 'Plus Jakarta Sans', sans-serif;
+      background-color: var(--crimson);
+      color: var(--ink);
+      line-height: 1.55;
+      /* Radial sunburst pattern matching reference slide */
+      background-image:
+        repeating-conic-gradient(
+          from 0deg at 50% 8%,
+          rgba(255, 255, 255, 0.045) 0deg 10deg,
+          transparent 10deg 20deg
+        );
+      min-height: 100vh;
+    }
+
+    .container {
+      max-width: var(--container);
+      margin: 0 auto;
+      padding: 0 24px;
+    }
+
+    /* Sticky Top Navigation */
+    header {
+      position: sticky;
+      top: 0;
+      z-index: 100;
+      background: rgba(17, 17, 17, 0.94);
+      backdrop-filter: blur(8px);
+      border-bottom: 2px solid var(--neon-yellow);
+    }
+
+    .nav-inner {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      height: 64px;
+    }
+
+    .brand {
+      font-family: 'Anton', sans-serif;
+      font-size: 1.35rem;
+      letter-spacing: 0.04em;
+      text-decoration: none;
+      color: var(--white);
+    }
+
+    .brand span {
+      color: var(--neon-yellow);
+    }
+
+    .nav-links {
+      display: flex;
+      gap: 12px;
+      align-items: center;
+    }
+
+    .nav-btn {
+      color: var(--white);
+      text-decoration: none;
+      font-weight: 700;
+      font-size: 0.82rem;
+      text-transform: uppercase;
+      letter-spacing: 0.05em;
+      padding: 7px 14px;
+      border: 1.5px solid #444;
+      border-radius: 6px;
+      transition: all 0.2s ease;
+    }
+
+    .nav-btn:hover,
+    .nav-btn.highlight {
+      border-color: var(--neon-yellow);
+      color: var(--neon-yellow);
+    }
+
+    /* Main Page Wrapper */
+    main {
+      padding: 48px 0 76px;
+    }
+
+    /* Massive Two-Tone Banner Title ("SOCIAL" white + "MEDIA" black) */
+    .hero-banner-title {
+      text-align: center;
+      font-size: clamp(3.4rem, 9.5vw, 7.2rem);
+      font-weight: 800;
+      letter-spacing: -0.02em;
+      line-height: 0.95;
+      margin-bottom: 48px;
+      text-transform: uppercase;
+    }
+
+    .hero-banner-title .white {
+      color: var(--white);
+    }
+
+    .hero-banner-title .black {
+      color: var(--ink);
+    }
+
+    /* Shared Asymmetric Section Split (Left Copy Column + Right Visual Grid) */
+    .showcase-section {
+      display: grid;
+      grid-template-columns: 320px 1fr;
+      gap: 32px;
+      align-items: start;
+      margin-bottom: 72px;
+    }
+
+    .showcase-section:last-child {
+      margin-bottom: 0;
+    }
+
+    /* Left Narrative Column */
+    .section-copy {
+      position: sticky;
+      top: 88px;
+    }
+
+    .stacked-heading {
+      font-size: clamp(2rem, 3.2vw, 2.5rem);
+      font-weight: 800;
+      line-height: 1.05;
+      text-transform: uppercase;
+      margin-bottom: 18px;
+      letter-spacing: -0.01em;
+    }
+
+    .stacked-heading .white {
+      color: var(--white);
+      display: block;
+    }
+
+    .stacked-heading .black {
+      color: var(--ink);
+      display: block;
+    }
+
+    .stacked-heading .inline-black {
+      color: var(--ink);
+    }
+
+    .section-desc {
+      color: var(--ink);
+      font-weight: 700;
+      font-size: 0.98rem;
+      line-height: 1.55;
+      margin-bottom: 14px;
+    }
+
+    .section-desc:last-child {
+      margin-bottom: 0;
+    }
+
+    /* Social Media Bento Mockup Grid (Right Side) */
+    .social-bento {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 22px;
+    }
+
+    /* Card & Strict Image Frame System */
+    .mockup-card {
+      background: var(--mockup-bg);
+      border: 2px solid var(--border);
+      border-radius: 10px;
+      overflow: hidden;
+      display: flex;
+      flex-direction: column;
+      box-shadow: 6px 6px 0 rgba(17, 17, 17, 0.92);
+      transition: transform 0.2s ease;
+    }
+
+    .mockup-card:hover {
+      transform: translateY(-4px);
+    }
+
+    .mockup-card.span-2 {
+      grid-column: span 2;
+    }
+
+    .img-frame {
+      width: 100%;
+      position: relative;
+      overflow: hidden;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      background: #e2e0dd;
+    }
+
+    .img-frame img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      object-position: center;
+      display: block;
+    }
+
+    /* Contain mode for UI/Phone Mockups so nothing gets cropped */
+    .img-frame.contain img {
+      object-fit: contain;
+      padding: 12px;
+    }
+
+    /* Locked Aspect Ratios for Uniform Alignment */
+    .ratio-social-feature { aspect-ratio: 16 / 10; }
+    .ratio-social-mockup  { aspect-ratio: 4 / 3.4; }
+    .ratio-poster         { aspect-ratio: 3 / 4.1; }
+
+    .card-footer {
+      background: var(--ink);
+      color: var(--white);
+      padding: 9px 14px;
+      font-size: 0.76rem;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.06em;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-top: auto;
+    }
+
+    .card-footer .badge {
+      color: var(--neon-yellow);
+    }
+
+    .placeholder-label {
+      font-size: 0.8rem;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.04em;
+      color: #444;
+      text-align: center;
+      padding: 18px;
+      line-height: 1.4;
+    }
+
+    /* Poster Designs 3x2 Uniform Grid */
+    .poster-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 20px;
+    }
+
+    .poster-card {
+      background: var(--ink);
+      border: 2px solid var(--border);
+      border-radius: 10px;
+      overflow: hidden;
+      display: flex;
+      flex-direction: column;
+      box-shadow: 6px 6px 0 rgba(17, 17, 17, 0.92);
+      transition: transform 0.2s ease;
+    }
+
+    .poster-card:hover {
+      transform: translateY(-4px);
+    }
+
+    /* Divider Line between Sections */
+    .section-divider {
+      height: 2px;
+      background: rgba(17, 17, 17, 0.35);
+      margin: 56px 0;
+    }
+
+    /* Footer */
+    footer {
+      background: var(--ink);
+      color: var(--white);
+      padding: 28px 0;
+      border-top: 2px solid var(--neon-yellow);
+    }
+
+    .footer-flex {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 16px;
+    }
+
+    /* Responsive Breakpoints */
+    @media (max-width: 1024px) {
+      .showcase-section {
+        grid-template-columns: 1fr;
+        gap: 28px;
+      }
+      .section-copy {
+        position: static;
+        max-width: 65ch;
+      }
+    }
+
+    @media (max-width: 720px) {
+      .poster-grid {
+        grid-template-columns: repeat(2, 1fr);
+      }
+      .social-bento {
+        grid-template-columns: 1fr;
+      }
+      .mockup-card.span-2 {
+        grid-column: span 1;
+      }
+    }
+
+    @media (max-width: 480px) {
+      .poster-grid {
+        grid-template-columns: 1fr;
+      }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- Navigation -->
+  <header>
+    <div class="container nav-inner">
+      <a href="portfolio.html" class="brand">SAI <span>DINESH</span></a>
+      <div class="nav-links">
+        <a href="index.html" class="nav-btn">Home</a>
+        <a href="visual-identity.html" class="nav-btn">Visual Identity</a>
+        <a href="#posters" class="nav-btn highlight">Posters</a>
+      </div>
+    </div>
+  </header>
+
+  <main>
+    <div class="container">
+
+      <!-- Main Two-Tone Banner Title -->
+      <h1 class="hero-banner-title">
+        <span class="white">SOCIAL</span> <span class="black">MEDIA</span>
+      </h1>
+
+      <!-- SECTION 1: SOCIAL MEDIA POSTS -->
+      <section id="social" class="showcase-section">
+        
+        <!-- Left Copy Column -->
+        <div class="section-copy">
+          <h2 class="stacked-heading">
+            <span class="white">SOCIAL MEDIA</span>
+            <span class="black" style="padding-left: 36px;">POST</span>
+          </h2>
+          <p class="section-desc">
+            This series includes creative social media posts designed for digital engagement and visual appeal.
+          </p>
+          <p class="section-desc">
+            I focused on maintaining clarity, consistency, and a brand-driven aesthetic across each post.
+          </p>
+        </div>
+
+        <!-- Right Visual Mockup Grid -->
+        <div class="social-bento">
+          
+          <!-- Mockup 1: MOZD Matcha Instagram Post & Feed Preview -->
+          <article class="mockup-card">
+            <div class="img-frame ratio-social-mockup contain">
+              <!-- Replace with your MOZD Matcha phone mockup image:
+              <img src="assets/social-mozd-matcha.png" alt="MOZD Matcha Instagram Campaign"> -->
+              <span class="placeholder-label">MOZD — Matcha Campaign<br>Instagram UI Mockup<br>(assets/social-mozd-matcha.png)</span>
+            </div>
+            <div class="card-footer">
+              <span>MOZD — Matcha Series</span>
+              <span class="badge">IG Feed UI</span>
+            </div>
+          </article>
+
+          <!-- Mockup 2: Smoothie Trio Carousel (Blueberry, Strawberry, Mango) -->
+          <article class="mockup-card">
+            <div class="img-frame ratio-social-mockup contain">
+              <!-- Replace with your 3-slide Smoothie carousel mockup image:
+              <img src="assets/social-smoothies.png" alt="Fruit Smoothie Instagram Carousel"> -->
+              <span class="placeholder-label">Smoothie Trio Carousel<br>Blueberry • Strawberry • Mango<br>(assets/social-smoothies.png)</span>
+            </div>
+            <div class="card-footer">
+              <span>Fruit Smoothie Carousel</span>
+              <span class="badge">3-Slide Swipe</span>
+            </div>
+          </article>
+
+          <!-- Mockup 3: Beauty / Lip Gloss Brand Grid Showcase -->
+          <article class="mockup-card span-2">
+            <div class="img-frame ratio-social-feature contain">
+              <!-- Replace with your Beauty / Lip Gloss multi-post showcase image:
+              <img src="assets/social-cosmetics-grid.png" alt="Cosmetics Social Media Campaign"> -->
+              <span class="placeholder-label">Cosmetics &amp; Lip Gloss Social Campaign<br>Multi-Card Feed Showcase<br>(assets/social-cosmetics-grid.png)</span>
+            </div>
+            <div class="card-footer">
+              <span>Beauty &amp; Cosmetics — Social Grid</span>
+              <span class="badge">Brand Aesthetic</span>
+            </div>
+          </article>
+
+        </div>
+      </section>
+
+      <div class="section-divider"></div>
+
+      <!-- SECTION 2: POSTER DESIGNS -->
+      <section id="posters" class="showcase-section">
+        
+        <!-- Left Copy Column -->
+        <div class="section-copy">
+          <h2 class="stacked-heading">
+            <span class="white">POSTER <span class="inline-black">DESIGNS</span></span>
+          </h2>
+          <p class="section-desc">
+            This section presents my collection of poster designs, where I explore layout, typography, and visual hierarchy.
+          </p>
+          <p class="section-desc">
+            Each poster was created to deliver a strong message through color, balance, and storytelling.
+          </p>
+          <p class="section-desc">
+            These projects reflect my ability to design visuals that are both aesthetic and communicative.
+          </p>
+        </div>
+
+        <!-- Right 3x2 Poster Grid (Matches all 6 posters in your reference) -->
+        <div class="poster-grid">
+          
+          <!-- Poster 1: Spotify Run With Music -->
+          <article class="poster-card">
+            <div class="img-frame ratio-poster">
+              <!-- <img src="assets/poster-spotify.jpg" alt="Spotify Run With Music Poster"> -->
+              <span class="placeholder-label">Spotify<br>Run With Music<br>(assets/poster-spotify.jpg)</span>
+            </div>
+            <div class="card-footer">
+              <span>Run With Music</span>
+              <span class="badge">01</span>
+            </div>
+          </article>
+
+          <!-- Poster 2: Distortion -->
+          <article class="poster-card">
+            <div class="img-frame ratio-poster">
+              <!-- <img src="assets/poster-distortion.jpg" alt="Distortion Typography Poster"> -->
+              <span class="placeholder-label">Distortion<br>Editorial Poster<br>(assets/poster-distortion.jpg)</span>
+            </div>
+            <div class="card-footer">
+              <span>Distortion</span>
+              <span class="badge">02</span>
+            </div>
+          </article>
+
+          <!-- Poster 3: The Haunted Reel -->
+          <article class="poster-card">
+            <div class="img-frame ratio-poster">
+              <!-- <img src="assets/poster-haunted-reel.jpg" alt="The Haunted Reel Movie Poster"> -->
+              <span class="placeholder-label">The Haunted Reel<br>Film Poster<br>(assets/poster-haunted-reel.jpg)</span>
+            </div>
+            <div class="card-footer">
+              <span>The Haunted Reel</span>
+              <span class="badge">03</span>
+            </div>
+          </article>
+
+          <!-- Poster 4: Sprite Beverage Ad -->
+          <article class="poster-card">
+            <div class="img-frame ratio-poster">
+              <!-- <img src="assets/poster-sprite.jpg" alt="Sprite Refreshment Poster"> -->
+              <span class="placeholder-label">Sprite<br>Beverage Campaign<br>(assets/poster-sprite.jpg)</span>
+            </div>
+            <div class="card-footer">
+              <span>Sprite Concept</span>
+              <span class="badge">04</span>
+            </div>
+          </article>
+
+          <!-- Poster 5: KitKat Have a Break -->
+          <article class="poster-card">
+            <div class="img-frame ratio-poster">
+              <!-- <img src="assets/poster-kitkat.jpg" alt="KitKat Have a Break Poster"> -->
+              <span class="placeholder-label">Have a Break,<br>Have a Kit-Kat!<br>(assets/poster-kitkat.jpg)</span>
+            </div>
+            <div class="card-footer">
+              <span>KitKat Campaign</span>
+              <span class="badge">05</span>
+            </div>
+          </article>
+
+          <!-- Poster 6: Bloom Within -->
+          <article class="poster-card">
+            <div class="img-frame ratio-poster">
+              <!-- <img src="assets/poster-bloom-within.jpg" alt="Bloom Within Conceptual Poster"> -->
+              <span class="placeholder-label">Bloom Within<br>Conceptual Art<br>(assets/poster-bloom-within.jpg)</span>
+            </div>
+            <div class="card-footer">
+              <span>Bloom Within</span>
+              <span class="badge">06</span>
+            </div>
+          </article>
+
+        </div>
+      </section>
+
+    </div>
+  </main>
+
+  <!-- Footer -->
+  <footer>
+    <div class="container footer-flex">
+      <span><strong>SAI DINESH</strong> — Social Media &amp; Poster Designs</span>
+      <a href="portfolio.html" class="nav-btn highlight">&larr; Back to Main Portfolio</a>
+    </div>
+  </footer>
+
+</body>
+</html>

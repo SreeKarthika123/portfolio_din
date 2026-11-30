@@ -1,0 +1,711 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Sai Dinesh — Motion Graphics & Graphic Design Portfolio</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Anton&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --bg-paper: #f3f1ed;
+      --surface: #ffffff;
+      --ink: #111111;
+      --muted: #4a4a4a;
+      --accent-red: #dc2626;
+      --accent-yellow: #facc15;
+      --border: #111111;
+      --radius: 10px;
+      --container: 1180px;
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    html {
+      scroll-behavior: smooth;
+    }
+
+    body {
+      background-color: var(--bg-paper);
+      color: var(--ink);
+      font-family: 'Plus Jakarta Sans', sans-serif;
+      line-height: 1.6;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    /* Typography */
+    .display-font {
+      font-family: 'Anton', sans-serif;
+      text-transform: uppercase;
+      letter-spacing: 0.02em;
+      line-height: 0.95;
+    }
+
+    .container {
+      max-width: var(--container);
+      margin: 0 auto;
+      padding: 0 24px;
+    }
+
+    /* Navigation */
+    header {
+      position: sticky;
+      top: 0;
+      z-index: 100;
+      background: rgba(243, 241, 237, 0.92);
+      backdrop-filter: blur(8px);
+      border-bottom: 2px solid var(--border);
+    }
+
+    .nav-inner {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      height: 68px;
+    }
+
+    .brand {
+      font-family: 'Anton', sans-serif;
+      font-size: 1.4rem;
+      letter-spacing: 0.04em;
+      text-decoration: none;
+      color: var(--ink);
+    }
+
+    .brand span {
+      color: var(--accent-red);
+    }
+
+    nav ul {
+      display: flex;
+      gap: 24px;
+      list-style: none;
+    }
+
+    nav a {
+      text-decoration: none;
+      color: var(--ink);
+      font-weight: 600;
+      font-size: 0.9rem;
+      text-transform: uppercase;
+      letter-spacing: 0.04em;
+      transition: color 0.2s;
+    }
+
+    nav a:hover {
+      color: var(--accent-red);
+    }
+
+    /* Hero Section */
+    .hero {
+      padding: 64px 0 48px;
+      border-bottom: 2px solid var(--border);
+    }
+
+    .hero-grid {
+      display: grid;
+      grid-template-columns: 1.35fr 0.65fr;
+      gap: 40px;
+      align-items: center;
+    }
+
+    .eyebrow {
+      display: inline-block;
+      background: var(--accent-yellow);
+      border: 1.5px solid var(--border);
+      padding: 4px 12px;
+      font-weight: 700;
+      font-size: 0.8rem;
+      text-transform: uppercase;
+      letter-spacing: 0.08em;
+      margin-bottom: 16px;
+    }
+
+    .hero h1 {
+      font-size: clamp(3.5rem, 8vw, 6.2rem);
+      margin-bottom: 12px;
+    }
+
+    .hero h1 .highlight {
+      color: var(--accent-red);
+    }
+
+    .hero-subtitle {
+      font-size: 1.25rem;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.05em;
+      margin-bottom: 20px;
+    }
+
+    .hero-bio {
+      max-width: 60ch;
+      color: var(--muted);
+      font-size: 1.05rem;
+      margin-bottom: 28px;
+    }
+
+    .hero-actions {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 14px;
+    }
+
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      padding: 12px 24px;
+      font-weight: 700;
+      font-size: 0.9rem;
+      text-transform: uppercase;
+      letter-spacing: 0.05em;
+      text-decoration: none;
+      border: 2px solid var(--border);
+      border-radius: 6px;
+      transition: transform 0.15s ease, box-shadow 0.15s ease;
+    }
+
+    .btn-primary {
+      background: var(--ink);
+      color: #fff;
+      box-shadow: 4px 4px 0 var(--accent-red);
+    }
+
+    .btn-secondary {
+      background: var(--surface);
+      color: var(--ink);
+      box-shadow: 4px 4px 0 var(--border);
+    }
+
+    .btn:hover {
+      transform: translate(-2px, -2px);
+    }
+
+    /* Profile Card & Image Alignment */
+    .profile-card {
+      background: var(--surface);
+      border: 2px solid var(--border);
+      border-radius: var(--radius);
+      padding: 16px;
+      box-shadow: 8px 8px 0 var(--border);
+    }
+
+    /* Shared Strict Image Wrapper */
+    .img-frame {
+      width: 100%;
+      overflow: hidden;
+      border-radius: 6px;
+      border: 1.5px solid var(--border);
+      background: #e5e2dc;
+      position: relative;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    .img-frame img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover; /* Prevents stretching; maintains clean crop */
+      object-position: center;
+      display: block;
+    }
+
+    /* Contain variant for logos so nothing gets cropped */
+    .img-frame.contain img {
+      object-fit: contain;
+      padding: 18px;
+      background: #ffffff;
+    }
+
+    .ratio-portrait { aspect-ratio: 3 / 4; }
+    .ratio-square   { aspect-ratio: 1 / 1; }
+    .ratio-wide     { aspect-ratio: 16 / 10; }
+    .ratio-poster   { aspect-ratio: 4 / 5; }
+
+    .placeholder-label {
+      font-size: 0.8rem;
+      font-weight: 700;
+      text-transform: uppercase;
+      color: #666;
+      text-align: center;
+      padding: 12px;
+      letter-spacing: 0.04em;
+    }
+
+    /* Resume Info Band (Education, Tools, Languages, Contact) */
+    .resume-band {
+      padding: 56px 0;
+      border-bottom: 2px solid var(--border);
+    }
+
+    .resume-grid {
+      display: grid;
+      grid-template-columns: repeat(12, 1fr);
+      gap: 24px;
+    }
+
+    .card {
+      background: var(--surface);
+      border: 2px solid var(--border);
+      border-radius: var(--radius);
+      padding: 28px;
+      box-shadow: 5px 5px 0 var(--border);
+    }
+
+    .col-6 { grid-column: span 6; }
+    .col-4 { grid-column: span 4; }
+    .col-8 { grid-column: span 8; }
+    .col-12 { grid-column: span 12; }
+
+    .card-title {
+      font-size: 1.65rem;
+      margin-bottom: 20px;
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+
+    .card-title::before {
+      content: "";
+      width: 12px;
+      height: 12px;
+      background: var(--accent-red);
+      border: 1.5px solid var(--border);
+      display: inline-block;
+    }
+
+    /* Timeline */
+    .timeline {
+      display: flex;
+      flex-direction: column;
+      gap: 16px;
+    }
+
+    .timeline-item {
+      display: grid;
+      grid-template-columns: 120px 1fr;
+      gap: 16px;
+      padding-bottom: 14px;
+      border-bottom: 1px dashed #ccc;
+    }
+
+    .timeline-item:last-child {
+      border-bottom: none;
+      padding-bottom: 0;
+    }
+
+    .year-badge {
+      font-weight: 700;
+      font-size: 0.85rem;
+      background: var(--bg-paper);
+      border: 1.5px solid var(--border);
+      border-radius: 4px;
+      padding: 3px 8px;
+      height: fit-content;
+      text-align: center;
+    }
+
+    .timeline-item h3 {
+      font-size: 1rem;
+      font-weight: 700;
+    }
+
+    .timeline-item p {
+      font-size: 0.9rem;
+      color: var(--muted);
+    }
+
+    /* Software Badges */
+    .skills-grid {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 12px;
+      margin-bottom: 24px;
+    }
+
+    .skill-pill {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      padding: 10px 14px;
+      border: 1.5px solid var(--border);
+      border-radius: 8px;
+      background: var(--bg-paper);
+      font-weight: 600;
+      font-size: 0.95rem;
+    }
+
+    .adobe-icon {
+      width: 34px;
+      height: 34px;
+      border-radius: 6px;
+      display: grid;
+      place-items: center;
+      font-weight: 800;
+      font-size: 0.85rem;
+      color: #fff;
+      flex-shrink: 0;
+    }
+
+    .ae { background: #00005b; border: 1.5px solid #9999ff; color: #9999ff; }
+    .pr { background: #00005b; border: 1.5px solid #ea77ff; color: #ea77ff; }
+    .ai { background: #330000; border: 1.5px solid #ff9a00; color: #ff9a00; }
+    .ps { background: #001e36; border: 1.5px solid #31a8ff; color: #31a8ff; }
+    .au { background: #00005b; border: 1.5px solid #9999ff; color: #9999ff; }
+
+    .meta-list {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 16px;
+      padding-top: 16px;
+      border-top: 1.5px solid var(--border);
+    }
+
+    .meta-box h4 {
+      font-size: 0.78rem;
+      text-transform: uppercase;
+      letter-spacing: 0.06em;
+      color: var(--muted);
+      margin-bottom: 4px;
+    }
+
+    .meta-box p {
+      font-weight: 700;
+      font-size: 0.95rem;
+    }
+
+    /* Portfolio Sections */
+    .section {
+      padding: 64px 0;
+      border-bottom: 2px solid var(--border);
+    }
+
+    .section-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-end;
+      gap: 24px;
+      margin-bottom: 36px;
+      flex-wrap: wrap;
+    }
+
+    .section-header h2 {
+      font-size: clamp(2.4rem, 5vw, 3.6rem);
+    }
+
+    .section-header p {
+      max-width: 54ch;
+      color: var(--muted);
+      font-size: 0.98rem;
+    }
+
+    /* Uniform Project Grids */
+    .grid-3 {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 24px;
+    }
+
+    .grid-2 {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 24px;
+    }
+
+    .work-card {
+      background: var(--surface);
+      border: 2px solid var(--border);
+      border-radius: var(--radius);
+      padding: 14px;
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+      transition: transform 0.2s ease;
+    }
+
+    .work-card:hover {
+      transform: translateY(-4px);
+    }
+
+    .work-meta {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .work-meta h3 {
+      font-size: 1.05rem;
+      font-weight: 700;
+    }
+
+    .tag {
+      font-size: 0.75rem;
+      font-weight: 700;
+      text-transform: uppercase;
+      padding: 3px 8px;
+      background: var(--bg-paper);
+      border: 1px solid var(--border);
+      border-radius: 4px;
+    }
+
+    /* Featured Case Study (Fast Pick) */
+    .case-study {
+      background: var(--surface);
+      border: 2px solid var(--border);
+      border-radius: var(--radius);
+      padding: 32px;
+      box-shadow: 6px 6px 0 var(--accent-yellow);
+    }
+
+    .case-top {
+      display: grid;
+      grid-template-columns: 1fr 1.2fr;
+      gap: 32px;
+      align-items: center;
+      margin-bottom: 28px;
+    }
+
+    .case-top h3 {
+      font-size: 2.2rem;
+      margin-bottom: 12px;
+    }
+
+    .case-top p {
+      color: var(--muted);
+      margin-bottom: 16px;
+    }
+
+    .feature-pills {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+    }
+
+    .feature-pills span {
+      background: var(--bg-paper);
+      border: 1.5px solid var(--border);
+      padding: 4px 10px;
+      border-radius: 99px;
+      font-size: 0.8rem;
+      font-weight: 600;
+    }
+
+    /* Footer */
+    footer {
+      background: var(--ink);
+      color: #fff;
+      padding: 48px 0;
+    }
+
+    .footer-inner {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 24px;
+    }
+
+    .footer-inner h2 {
+      font-size: 2.5rem;
+    }
+
+    .contact-links {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 16px;
+    }
+
+    .contact-pill {
+      background: #222;
+      border: 1.5px solid #444;
+      color: #fff;
+      padding: 10px 18px;
+      border-radius: 6px;
+      text-decoration: none;
+      font-weight: 600;
+      font-size: 0.95rem;
+    }
+
+    .contact-pill:hover {
+      border-color: var(--accent-yellow);
+      color: var(--accent-yellow);
+    }
+
+    /* Responsive Breakpoints */
+    @media (max-width: 920px) {
+      .hero-grid,
+      .case-top {
+        grid-template-columns: 1fr;
+      }
+      .col-6, .col-4, .col-8 {
+        grid-column: span 12;
+      }
+      .grid-3 {
+        grid-template-columns: repeat(2, 1fr);
+      }
+    }
+
+    @media (max-width: 600px) {
+      nav ul {
+        display: none;
+      }
+      .grid-3,
+      .grid-2,
+      .skills-grid,
+      .meta-list {
+        grid-template-columns: 1fr;
+      }
+      .timeline-item {
+        grid-template-columns: 1fr;
+        gap: 6px;
+      }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- Header -->
+  <header>
+    <div class="container nav-inner">
+      <a href="#" class="brand">SAI <span>DINESH</span></a>
+      <nav>
+        <ul>
+          <li><a href="#about">About</a></li>
+          <li><a href="#logos">Logofolio</a></li>
+          <li><a href="visual-identity.html">Visual Identity</a></li>
+          <li><a href="social-posters.html">Social Media</a></li>
+          <li><a href="#posters">Posters & Print</a></li>
+          <li><a href="contact.html">Contact</a></li>
+        </ul>
+      </nav>
+    </div>
+  </header>
+
+  <!-- Hero -->
+  <section class="hero">
+    <div class="container hero-grid">
+      <div>
+        <span class="eyebrow">Portfolio — 2025</span>
+        <h1 class="display-font">SAI <span class="highlight">DINESH</span></h1>
+        <p class="hero-subtitle">Motion Graphics &amp; Graphic Designer</p>
+        <p class="hero-bio">
+          I'm Sai Dinesh, a motion graphic designer born in 2003, passionate about creating visually engaging and meaningful motion content. I specialize in transforming ideas into dynamic visuals through animation, typography, and brand-focused design.
+        </p>
+        <div class="hero-actions">
+          <a href="#logos" class="btn btn-primary">Explore Work</a>
+          <a href="tel:7729024031" class="btn btn-secondary">Call: +91 77290 24031</a>
+        </div>
+      </div>
+
+      <div class="profile-card">
+        <div class="img-frame ratio-portrait">
+          <!-- Replace with: <img src="assets/profile.jpg" alt="Sai Dinesh Portrait"> -->
+          <span class="placeholder-label">Portrait Photo<br>(3:4 Ratio)</span>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Resume Summary: Education, Skills & Details -->
+  <section id="about" class="resume-band">
+    <div class="container resume-grid">
+      
+      <!-- Education -->
+      <div class="card col-6">
+        <h2 class="card-title display-font">Education &amp; Training</h2>
+        <div class="timeline">
+          <div class="timeline-item">
+            <span class="year-badge">2025</span>
+            <div>
+              <h3>Motion Graphics Training</h3>
+              <p>MAAC Institute</p>
+            </div>
+          </div>
+          <div class="timeline-item">
+            <span class="year-badge">2021 – 2025</span>
+            <div>
+              <h3>Bachelor of Engineering</h3>
+              <p>Vignan's Institute of Information Technology</p>
+            </div>
+          </div>
+          <div class="timeline-item">
+            <span class="year-badge">2019 – 2021</span>
+            <div>
+              <h3>Intermediate (10+2)</h3>
+              <p>Sri Chaitanya Junior College</p>
+            </div>
+          </div>
+          <div class="timeline-item">
+            <span class="year-badge">2019</span>
+            <div>
+              <h3>10th Class (SSC)</h3>
+              <p>Sri Chaitanya School</p>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Software & Personal Details -->
+      <div class="card col-6">
+        <h2 class="card-title display-font">Software Skills</h2>
+        <div class="skills-grid">
+          <div class="skill-pill"><span class="adobe-icon ae">Ae</span> After Effects</div>
+          <div class="skill-pill"><span class="adobe-icon pr">Pr</span> Premiere Pro</div>
+          <div class="skill-pill"><span class="adobe-icon ai">Ai</span> Illustrator</div>
+          <div class="skill-pill"><span class="adobe-icon ps">Ps</span> Photoshop</div>
+          <div class="skill-pill"><span class="adobe-icon au">Au</span> Audition</div>
+        </div>
+
+        <div class="meta-list">
+          <div class="meta-box">
+            <h4>Location</h4>
+            <p>Hyderabad, India</p>
+          </div>
+          <div class="meta-box">
+            <h4>Languages</h4>
+            <p>Telugu, English</p>
+          </div>
+          <div class="meta-box">
+            <h4>Interests</h4>
+            <p>Motion Design, Typography, Digital Art</p>
+          </div>
+          <div class="meta-box">
+            <h4>Phone</h4>
+            <p>+91 77290 24031</p>
+          </div>
+        </div>
+      </div>
+
+    </div>
+  </section>
+
+  <!-- Logofolio -->
+  <section id="logos" class="section">
+    <div class="container">
+      <div class="section-header">
+        <div>
+          <span class="eyebrow">01 / Brand Marks</span>
+          <h2 class="display-font">Logofolio</h2>
+        </div>
+        <p>
+          A range of logo designs created for freelance clients, personal projects, and university assignments—focusing on concept development, visual balance, and brand storytelling.
+        </p>
+      </div>
+
+      <div class="grid-3">
+        <article class="work-card">
+          <div class="img-frame ratio-square contain">
+            <!-- <img src="assets/logo-ash-coffee.png" alt="Ash Coffee Logo"> -->
+            <span class="placeholder-label">Ash Coffee<br>(1:1 Logo)</span>
+          </div>
+          <div class="work-meta">
+            <h3>Ash Coffee</h3>
+            <span class="tag">Cafe Brand</span>
